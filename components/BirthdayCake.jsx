@@ -95,7 +95,7 @@ export default function BirthdayCake() {
   return (
     <section
       id="cake"
-      className={`relative py-24 sm:py-32 px-5 transition-colors duration-1000 overflow-hidden ${
+      className={`relative py-16 sm:py-24 lg:py-32 px-4 sm:px-6 transition-colors duration-1000 overflow-hidden ${
         candlesBlown
           ? "bg-gradient-to-b from-[#F8DCE8]/70 via-[#EEE8FA]/80 to-[#FFF9F3]"
           : "bg-gradient-to-b from-[#F8DCE8]/50 via-[#FFF9F3] to-[#EEE8FA]/60"
@@ -123,7 +123,7 @@ export default function BirthdayCake() {
           whileInView={prefersReducedMotion ? {} : { opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.8 }}
-          className="mt-10 mx-auto max-w-sm"
+          className="mt-8 sm:mt-10 mx-auto max-w-[280px] sm:max-w-sm md:max-w-md"
         >
           <svg
             viewBox="0 0 320 260"

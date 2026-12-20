@@ -149,15 +149,15 @@ export default function BirthdayLock({ onUnlock }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0, scale: 1.04, filter: "blur(6px)" }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-      className="relative min-h-screen w-full flex items-center justify-center px-4 py-12 bg-gradient-to-br from-[#F8DCE8] via-[#EEE8FA] to-[#FFF9F3] overflow-hidden"
+      className="relative min-h-[100dvh] w-full flex items-center justify-center px-4 sm:px-6 py-10 sm:py-12 bg-gradient-to-br from-[#F8DCE8] via-[#EEE8FA] to-[#FFF9F3] overflow-hidden"
     >
       {/* Ambient glows */}
       <div
-        className="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#F4BFD2]/40 blur-3xl"
+        className="pointer-events-none absolute -top-24 -left-24 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-[#F4BFD2]/40 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#DCD3F5]/55 blur-3xl"
+        className="pointer-events-none absolute -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#DCD3F5]/55 blur-3xl"
         aria-hidden="true"
       />
 
@@ -171,7 +171,7 @@ export default function BirthdayLock({ onUnlock }) {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-md glass-stationery rounded-3xl p-7 sm:p-10 text-center"
+        className="relative z-10 w-full max-w-md glass-stationery rounded-3xl p-6 sm:p-9 md:p-10 text-center"
       >
         <LockIllustration unlocked={unlocked} />
 

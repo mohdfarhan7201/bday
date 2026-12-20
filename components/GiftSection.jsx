@@ -53,7 +53,7 @@ export default function GiftSection() {
     <section
       ref={sectionRef}
       id="gift"
-      className="relative py-24 sm:py-32 px-5 bg-gradient-to-b from-[#EEE8FA]/60 via-[#FFF9F3] to-[#F8DCE8]/55 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 px-4 sm:px-6 bg-gradient-to-b from-[#EEE8FA]/60 via-[#FFF9F3] to-[#F8DCE8]/55 overflow-hidden"
     >
       <Confetti active={opened} duration={3600} />
 

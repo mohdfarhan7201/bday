@@ -67,7 +67,7 @@ export default function FinalSurprise({ onReplay }) {
     <footer
       ref={sectionRef}
       id="final"
-      className="relative min-h-screen flex flex-col items-center justify-center px-5 py-24 bg-gradient-to-b from-[#F8DCE8]/55 via-[#EEE8FA]/80 to-[#F8DCE8] overflow-hidden text-center"
+      className="relative min-h-[100dvh] flex flex-col items-center justify-center px-4 sm:px-6 pt-16 sm:pt-24 pb-28 sm:pb-24 bg-gradient-to-b from-[#F8DCE8]/55 via-[#EEE8FA]/80 to-[#F8DCE8] overflow-hidden text-center"
     >
       <FloatingDecorations variant="final" showPetals={true} />
 
@@ -117,7 +117,7 @@ export default function FinalSurprise({ onReplay }) {
               type="submit"
               whileHover={prefersReducedMotion ? {} : { scale: 1.03, y: -1 }}
               whileTap={prefersReducedMotion ? {} : { scale: 0.97 }}
-              className="inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 bg-gradient-to-r from-[#9D627D] to-[#B67A95] text-[#FFF9F3] font-medium shadow-md hover:shadow-lg transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full px-6 sm:px-7 py-3.5 bg-gradient-to-r from-[#9D627D] to-[#B67A95] text-[#FFF9F3] text-sm sm:text-base font-medium shadow-md hover:shadow-lg transition-all cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>{birthdayConfig.giftWish.buttonText}</span>

@@ -144,7 +144,7 @@ export default function MusicPlayer({ shouldStart = false }) {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2">
+    <div className="fixed bottom-3 right-3 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-2">
       <audio
         ref={audioRef}
         src={birthdayConfig.music.src}

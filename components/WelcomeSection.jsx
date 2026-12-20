@@ -54,13 +54,13 @@ export default function WelcomeSection({ onEnter }) {
       ref={sectionRef}
       id="welcome"
       onMouseMove={handleMouseMove}
-      className="relative min-h-screen w-full flex flex-col items-center justify-center px-5 py-20 bg-gradient-to-b from-[#F8DCE8]/75 via-[#EEE8FA]/70 to-[#FFF9F3] overflow-hidden"
+      className="relative min-h-[100dvh] w-full flex flex-col items-center justify-center px-4 sm:px-6 md:px-8 py-16 sm:py-20 bg-gradient-to-b from-[#F8DCE8]/75 via-[#EEE8FA]/70 to-[#FFF9F3] overflow-hidden"
     >
       {/* Background atmospheric shapes with subtle parallax */}
       <motion.div
         animate={{ x: parallax.x, y: parallax.y }}
         transition={{ type: "spring", stiffness: 60, damping: 20 }}
-        className="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 w-[540px] h-[540px] rounded-full bg-gradient-to-tr from-[#F4BFD2]/35 via-[#DCD3F5]/35 to-[#FFF9F3]/20 blur-3xl"
+        className="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 w-[300px] h-[300px] sm:w-[440px] sm:h-[440px] md:w-[560px] md:h-[560px] rounded-full bg-gradient-to-tr from-[#F4BFD2]/35 via-[#DCD3F5]/35 to-[#FFF9F3]/20 blur-3xl"
         aria-hidden="true"
       />
 

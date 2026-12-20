@@ -131,23 +131,23 @@ export default function BirthdayGallery() {
   return (
     <section
       id="gallery"
-      className="relative py-24 sm:py-32 px-5 bg-gradient-to-b from-[#FFF9F3] via-[#F8DCE8]/45 to-[#EEE8FA]/60 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#FFF9F3] via-[#F8DCE8]/45 to-[#EEE8FA]/60 overflow-hidden"
     >
       <div className="relative z-10 max-w-6xl mx-auto">
         <SectionTransition className="text-center max-w-2xl mx-auto">
           <p className="text-xs uppercase tracking-[0.28em] text-[#9D627D] font-medium">
             {birthdayConfig.gallery.eyebrow}
           </p>
-          <h2 className="mt-3 font-display text-3xl sm:text-5xl font-semibold text-[#4A2E3B]">
+          <h2 className="mt-3 font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-[#4A2E3B]">
             {birthdayConfig.gallery.heading}
           </h2>
-          <p className="mt-3 font-editorial italic text-xl sm:text-2xl text-[#6E495A]">
+          <p className="mt-3 font-editorial italic text-lg sm:text-xl md:text-2xl text-[#6E495A]">
             {birthdayConfig.gallery.subtitle}
           </p>
         </SectionTransition>
 
         {/* Organic Masonry Scrapbook */}
-        <div className="mt-14 columns-1 sm:columns-2 lg:columns-3 gap-7 sm:gap-8">
+        <div className="mt-10 sm:mt-14 columns-1 sm:columns-2 lg:columns-3 gap-5 sm:gap-7 lg:gap-8">
           {photos.map((photo, index) => (
             <PolaroidCard
               key={photo.id}
