@@ -1,12 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Gift } from "lucide-react";
 import { birthdayConfig } from "@/config/birthday";
 import SectionTransition from "./SectionTransition";
 import { BlossomSVG } from "./FloatingDecorations";
 import Confetti from "./Confetti";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const FLORAL_BURST = [
   { id: 1, x: -110, y: -70, color: "#F4BFD2", delay: 0 },
@@ -20,9 +24,34 @@ const FLORAL_BURST = [
 export default function GiftSection() {
   const [opened, setOpened] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !sectionRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".gift-gsap",
+        { opacity: 0, y: 28, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 75%",
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
 
   return (
     <section
+      ref={sectionRef}
       id="gift"
       className="relative py-24 sm:py-32 px-5 bg-gradient-to-b from-[#EEE8FA]/60 via-[#FFF9F3] to-[#F8DCE8]/55 overflow-hidden"
     >
@@ -38,7 +67,7 @@ export default function GiftSection() {
           </h2>
         </SectionTransition>
 
-        <div className="relative mt-14 min-h-[260px] flex flex-col items-center justify-center">
+        <div className="gift-gsap relative mt-14 min-h-[260px] flex flex-col items-center justify-center">
           {/* Floral explosion when opened */}
           {opened &&
             !prefersReducedMotion &&
@@ -68,8 +97,10 @@ export default function GiftSection() {
                 <motion.button
                   type="button"
                   onClick={() => setOpened(true)}
-                  whileHover={prefersReducedMotion ? {} : { y: -6, rotate: [-1, 1, 0] }}
-                  whileTap={{ scale: 0.96 }}
+                  animate={prefersReducedMotion ? {} : { y: [0, -7, 0] }}
+                  transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
+                  whileHover={prefersReducedMotion ? {} : { y: -10, rotate: [-2, 2, -2, 0], scale: 1.04 }}
+                  whileTap={{ scale: 0.95 }}
                   aria-label={birthdayConfig.gift.buttonText}
                   className="relative w-44 h-44 flex items-center justify-center cursor-pointer focus:outline-none"
                 >

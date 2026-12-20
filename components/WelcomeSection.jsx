@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ArrowDown } from "lucide-react";
@@ -12,6 +12,7 @@ export default function WelcomeSection({ onEnter }) {
   const headingRef = useRef(null);
   const subRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
+  const [parallax, setParallax] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -32,6 +33,14 @@ export default function WelcomeSection({ onEnter }) {
     return () => ctx.revert();
   }, [prefersReducedMotion]);
 
+  const handleMouseMove = (e) => {
+    if (prefersReducedMotion) return;
+    const { innerWidth, innerHeight } = window;
+    const x = (e.clientX / innerWidth - 0.5) * 18;
+    const y = (e.clientY / innerHeight - 0.5) * 18;
+    setParallax({ x, y });
+  };
+
   const handleEnterClick = () => {
     const storyEl = document.getElementById("story");
     if (storyEl) {
@@ -44,10 +53,13 @@ export default function WelcomeSection({ onEnter }) {
     <section
       ref={sectionRef}
       id="welcome"
+      onMouseMove={handleMouseMove}
       className="relative min-h-screen w-full flex flex-col items-center justify-center px-5 py-20 bg-gradient-to-b from-[#F8DCE8]/75 via-[#EEE8FA]/70 to-[#FFF9F3] overflow-hidden"
     >
-      {/* Background atmospheric shapes */}
-      <div
+      {/* Background atmospheric shapes with subtle parallax */}
+      <motion.div
+        animate={{ x: parallax.x, y: parallax.y }}
+        transition={{ type: "spring", stiffness: 60, damping: 20 }}
         className="pointer-events-none absolute top-12 left-1/2 -translate-x-1/2 w-[540px] h-[540px] rounded-full bg-gradient-to-tr from-[#F4BFD2]/35 via-[#DCD3F5]/35 to-[#FFF9F3]/20 blur-3xl"
         aria-hidden="true"
       />

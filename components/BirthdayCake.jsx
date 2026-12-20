@@ -1,11 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Sparkles } from "lucide-react";
 import { birthdayConfig } from "@/config/birthday";
 import SectionTransition from "./SectionTransition";
 import Confetti from "./Confetti";
+
+gsap.registerPlugin(ScrollTrigger);
 
 function Candle({ x, blownOut }) {
   return (
@@ -27,8 +31,8 @@ function Candle({ x, blownOut }) {
       {/* Wick */}
       <line x1="0" y1="11" x2="0" y2="16" stroke="#4A2E3B" strokeWidth="1.5" />
 
-      {/* Flame */}
-      {!blownOut && (
+      {/* Flame or gentle rising smoke wisp */}
+      {!blownOut ? (
         <g className="animate-flame">
           <ellipse cx="0" cy="4" rx="8" ry="11" fill="#D8B77A" fillOpacity="0.28" />
           <path
@@ -40,6 +44,17 @@ function Candle({ x, blownOut }) {
             fill="#FFF3C4"
           />
         </g>
+      ) : (
+        <motion.path
+          d="M0 10 C-4 2, 4 -4, 0 -14"
+          stroke="#9D627D"
+          strokeOpacity="0.38"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          initial={{ opacity: 0.7, y: 0, scale: 0.8 }}
+          animate={{ opacity: 0, y: -16, scale: 1.25 }}
+          transition={{ duration: 1.6, ease: "easeOut" }}
+        />
       )}
     </g>
   );
@@ -48,6 +63,29 @@ function Candle({ x, blownOut }) {
 export default function BirthdayCake() {
   const [candlesBlown, setCandlesBlown] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const cakeRef = useRef(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !cakeRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        cakeRef.current,
+        { y: 24, opacity: 0.85 },
+        {
+          y: -12,
+          opacity: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: cakeRef.current,
+            start: "top 85%",
+            end: "bottom 25%",
+            scrub: 0.8,
+          },
+        }
+      );
+    }, cakeRef);
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
 
   const handleBlowCandles = () => {
     if (candlesBlown) return;
@@ -80,6 +118,7 @@ export default function BirthdayCake() {
 
         {/* Illustrated Layered Floral Cake */}
         <motion.div
+          ref={cakeRef}
           initial={prefersReducedMotion ? {} : { opacity: 0, scale: 0.94 }}
           whileInView={prefersReducedMotion ? {} : { opacity: 1, scale: 1 }}
           viewport={{ once: true, amount: 0.3 }}

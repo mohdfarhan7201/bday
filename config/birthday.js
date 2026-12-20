@@ -10,10 +10,10 @@ export const birthdayConfig = {
   friendName: "Aditi",
 
   // Secret Birthday Gate PIN (Day & Month only — no birth year)
-  // Example: 15th August -> day: 15, month: 8
+  // Set to 21st December -> day: 21, month: 12
   birthday: {
-    day: 15,
-    month: 8,
+    day: 21,
+    month: 12,
   },
 
   // Website metadata
@@ -66,8 +66,7 @@ export const birthdayConfig = {
   },
 
   // Screen 4: Our Little Memories (Polaroid Scrapbook Gallery)
-  // Place your photos in: public/images/gallery/
-  // Recommended: 6 photos named photo-1.jpg through photo-6.jpg
+  // Photos stored in: public/images/gallery/
   gallery: {
     eyebrow: "Chapter II · Scrapbook",
     heading: "Little Moments, Beautiful Memories",
@@ -75,50 +74,82 @@ export const birthdayConfig = {
     photos: [
       {
         id: 1,
-        src: "/images/gallery/photo-1.jpg",
+        src: "/images/gallery/photo-1.jpeg",
         caption: "A favorite smile",
         date: "Memory 01",
-        rotation: -3,
+        rotation: -2.5,
         size: "tall",
       },
       {
         id: 2,
-        src: "/images/gallery/photo-2.jpg",
+        src: "/images/gallery/photo-2.jpeg",
         caption: "Golden hour glow",
         date: "Memory 02",
-        rotation: 2.5,
-        size: "wide",
+        rotation: 2,
+        size: "tall",
       },
       {
         id: 3,
-        src: "/images/gallery/photo-3.jpg",
+        src: "/images/gallery/photo-3.jpeg",
         caption: "Unfiltered laughter",
         date: "Memory 03",
-        rotation: -2,
-        size: "square",
+        rotation: -1.8,
+        size: "wide",
       },
       {
         id: 4,
-        src: "/images/gallery/photo-4.jpg",
+        src: "/images/gallery/photo-4.jpeg",
         caption: "Simply you",
         date: "Memory 04",
-        rotation: 3.5,
+        rotation: 2.8,
         size: "tall",
       },
       {
         id: 5,
-        src: "/images/gallery/photo-5.jpg",
+        src: "/images/gallery/photo-5.jpeg",
         caption: "Little adventures",
         date: "Memory 05",
-        rotation: -2.5,
-        size: "square",
+        rotation: -2.2,
+        size: "tall",
       },
       {
         id: 6,
-        src: "/images/gallery/photo-6.jpg",
+        src: "/images/gallery/photo-6.jpeg",
         caption: "Forever a classic",
         date: "Memory 06",
-        rotation: 2,
+        rotation: 1.8,
+        size: "tall",
+      },
+      {
+        id: 7,
+        src: "/images/gallery/photo-7.jpeg",
+        caption: "Brightest moments",
+        date: "Memory 07",
+        rotation: -2,
+        size: "wide",
+      },
+      {
+        id: 8,
+        src: "/images/gallery/photo-8.jpeg",
+        caption: "Pure happiness",
+        date: "Memory 08",
+        rotation: 2.4,
+        size: "tall",
+      },
+      {
+        id: 9,
+        src: "/images/gallery/photo-9.jpeg",
+        caption: "A day to remember",
+        date: "Memory 09",
+        rotation: -1.5,
+        size: "wide",
+      },
+      {
+        id: 10,
+        src: "/images/gallery/photo-10.jpeg",
+        caption: "Always shining",
+        date: "Memory 10",
+        rotation: 2.2,
         size: "wide",
       },
     ],
@@ -161,7 +192,17 @@ export const birthdayConfig = {
       "Never forget how special you are. Keep smiling, keep shining and keep making this world a little more beautiful.",
   },
 
-  // Screen 8: Final Goodbye
+  // Screen 8: Final Goodbye & Gift Wish to WhatsApp
+  giftWish: {
+    eyebrow: "One Last Thing · Your Turn",
+    heading: "What Gift Would Make You Smile?",
+    subtitle:
+      "Write down any gift or birthday wish you'd love — it goes straight to me on WhatsApp.",
+    placeholder: "Type your birthday gift or wish here, Aditi...",
+    buttonText: "Send My Gift Wish on WhatsApp ♡",
+    whatsappNumber: "918303877102",
+  },
+
   final: {
     heading: "Happy Birthday Once Again, Aditi!",
     supportingMessage:

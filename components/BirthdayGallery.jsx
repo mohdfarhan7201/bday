@@ -9,7 +9,7 @@ import { BlossomSVG } from "./FloatingDecorations";
 
 const ASPECT_CLASSES = {
   tall: "aspect-[3/4]",
-  wide: "aspect-[4/3]",
+  wide: "aspect-[16/10]",
   square: "aspect-square",
 };
 
@@ -21,22 +21,36 @@ function PolaroidCard({ photo, index, onOpen }) {
     <motion.button
       type="button"
       onClick={() => onOpen(index)}
-      initial={prefersReducedMotion ? {} : { opacity: 0, y: 28, rotate: photo.rotation }}
-      whileInView={prefersReducedMotion ? {} : { opacity: 1, y: 0, rotate: photo.rotation }}
-      viewport={{ once: true, amount: 0.15 }}
+      initial={
+        prefersReducedMotion
+          ? {}
+          : { opacity: 0, y: 34, scale: 0.96, rotate: photo.rotation }
+      }
+      whileInView={
+        prefersReducedMotion
+          ? {}
+          : { opacity: 1, y: 0, scale: 1, rotate: photo.rotation }
+      }
+      viewport={{ once: true, amount: 0.12 }}
       whileHover={
         prefersReducedMotion
           ? {}
-          : { y: -8, rotate: 0, scale: 1.02, transition: { duration: 0.3 } }
+          : {
+              y: -10,
+              rotate: 0,
+              scale: 1.025,
+              transition: { type: "spring", stiffness: 260, damping: 18 },
+            }
       }
-      transition={{ duration: 0.7, delay: index * 0.08 }}
+      whileTap={prefersReducedMotion ? {} : { scale: 0.98 }}
+      transition={{ duration: 0.75, delay: (index % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
       aria-label={`View photo: ${photo.caption}`}
-      className="group relative w-full text-left bg-[#FFF9F3] p-3 pb-5 sm:p-4 sm:pb-6 rounded-sm shadow-[0_14px_34px_-12px_rgba(74,46,59,0.22)] border border-[#F4BFD2]/50 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#9D627D]"
+      className="break-inside-avoid mb-7 sm:mb-8 group relative w-full text-left bg-[#FFF9F3] p-3 pb-5 sm:p-4 sm:pb-6 rounded-sm shadow-[0_16px_38px_-14px_rgba(74,46,59,0.24)] hover:shadow-[0_24px_48px_-12px_rgba(157,98,125,0.34)] border border-[#F4BFD2]/55 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#9D627D] transition-shadow duration-300"
     >
       {/* Decorative washi tape */}
       <span
         aria-hidden="true"
-        className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-4 bg-[#F4BFD2]/65 backdrop-blur-xs rotate-[-2deg] rounded-[2px] shadow-2xs"
+        className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-4 bg-[#F4BFD2]/70 backdrop-blur-xs rotate-[-2deg] rounded-[2px] shadow-2xs z-10"
       />
 
       <div
@@ -50,7 +64,7 @@ function PolaroidCard({ photo, index, onOpen }) {
             alt={photo.caption}
             onError={() => setImgError(true)}
             loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-full object-cover object-[50%_22%] transition-transform duration-700 ease-out group-hover:scale-105"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center">
@@ -61,8 +75,14 @@ function PolaroidCard({ photo, index, onOpen }) {
           </div>
         )}
 
+        {/* Subtle glossy sheen on hover */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/25 to-transparent"
+        />
+
         <div className="absolute inset-0 bg-[#4A2E3B]/0 group-hover:bg-[#4A2E3B]/10 transition-colors flex items-center justify-center">
-          <span className="opacity-0 group-hover:opacity-100 transition-opacity rounded-full bg-[#FFF9F3]/90 p-2.5 text-[#9D627D] shadow-md">
+          <span className="opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100 transition-all duration-300 rounded-full bg-[#FFF9F3]/90 p-2.5 text-[#9D627D] shadow-md">
             <ZoomIn className="w-4 h-4" />
           </span>
         </div>
@@ -126,8 +146,8 @@ export default function BirthdayGallery() {
           </p>
         </SectionTransition>
 
-        {/* Scrapbook masonry-feel grid */}
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 items-center">
+        {/* Organic Masonry Scrapbook */}
+        <div className="mt-14 columns-1 sm:columns-2 lg:columns-3 gap-7 sm:gap-8">
           {photos.map((photo, index) => (
             <PolaroidCard
               key={photo.id}
@@ -150,7 +170,7 @@ export default function BirthdayGallery() {
             role="dialog"
             aria-modal="true"
             aria-label={activePhoto.caption}
-            className="fixed inset-0 z-50 bg-[#2C1922]/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-50 bg-[#2C1922]/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
           >
             <button
               type="button"
@@ -175,10 +195,10 @@ export default function BirthdayGallery() {
 
             <motion.div
               key={activePhoto.id}
-              initial={{ opacity: 0, scale: 0.94, y: 12 }}
+              initial={{ opacity: 0, scale: 0.92, y: 16 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94 }}
-              transition={{ duration: 0.3 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              transition={{ type: "spring", stiffness: 260, damping: 24 }}
               onClick={(e) => e.stopPropagation()}
               className="relative max-w-2xl w-full bg-[#FFF9F3] p-4 sm:p-5 rounded-md shadow-2xl"
             >
@@ -196,7 +216,7 @@ export default function BirthdayGallery() {
                     {activePhoto.caption}
                   </p>
                   <p className="text-xs uppercase tracking-[0.2em] text-[#9D627D]">
-                    {activePhoto.date}
+                    {activePhoto.date} · {selectedIndex + 1} / {photos.length}
                   </p>
                 </div>
 
